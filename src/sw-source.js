@@ -307,6 +307,15 @@ registerRoute(
 skipWaiting();
 clientsClaim();
 
+// Worker 重新安装/更新时清除所有缓存
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    clearAllCaches().then((result) => {
+      console.log('[SW] 重新激活，已清除缓存:', result);
+    })
+  );
+});
+
 // 请求计数器
 let totalRequests = 0;
 
