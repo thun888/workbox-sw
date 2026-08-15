@@ -208,8 +208,8 @@ registerRoute(
 // 本地处理B站API请求，去掉referrer
 registerRoute(
   ({ url }) => {
-    // 匹配 biliinfo.api.hzchu.top
-    return url.host === 'biliinfo.api.hzchu.top';
+    // 匹配 box.api.hzchu.top
+    return url.host === 'box.api.hzchu.top' && url.pathname.startsWith('/api/biliinfo/get_video_info');
   },
   async ({ request, event }) => {
     try {
