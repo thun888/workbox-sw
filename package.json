@@ -8,11 +8,9 @@
   },
   "devDependencies": {
     "webpack": "^5.89.0",
-    "webpack-cli": "^5.1.4",
-    "workbox-webpack-plugin": "^7.3.0"
+    "webpack-cli": "^5.1.4"
   },
   "dependencies": {
-    "workbox-cacheable-response": "^7.3.0",
     "workbox-core": "^7.3.0",
     "workbox-expiration": "^7.3.0",
     "workbox-routing": "^7.3.0",
