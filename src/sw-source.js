@@ -34,6 +34,14 @@ async function initConfig() {
 }
 const initPromise = initConfig();
 
+// 只缓存可以确认成功的完整响应。opaque 响应无法区分成功和错误，直接跳过。
+const cacheSuccessfulResponses = {
+  cacheWillUpdate: ({ response }) => {
+    if (response.type === 'opaque') return null;
+    return response.status === 200 ? response : null;
+  }
+};
+
 
 registerRoute(
   ({ url, request }) => {
@@ -66,14 +74,11 @@ registerRoute(
       const strategy = new CacheFirst({
         cacheName: 'optimized-images-v2',
         plugins: [
-          new ExpirationPlugin({ maxAgeSeconds: 12 * 60 * 60 }),
-          {
-            // 允许缓存不透明响应
-            cacheWillUpdate: async ({response}) => {
-              if (response.status === 0 || response.ok) return response;
-              return null;
-            }
-          }
+          new ExpirationPlugin({
+            maxAgeSeconds: 12 * 60 * 60,
+            maxEntries: 200
+          }),
+          cacheSuccessfulResponses
         ]
       });
 
@@ -99,14 +104,11 @@ registerRoute(
   new CacheFirst({
     cacheName: 'cdn-resources',
     plugins: [
-      new ExpirationPlugin({ maxAgeSeconds: 90 * 24 * 60 * 60 }),
-      {
-        // 允许缓存不透明响应
-        cacheWillUpdate: async ({response}) => {
-          if (response.status === 0 || response.ok) return response;
-          return null;
-        }
-      }
+      new ExpirationPlugin({
+        maxAgeSeconds: 90 * 24 * 60 * 60,
+        maxEntries: 200
+      }),
+      cacheSuccessfulResponses
     ]
   })
 );
@@ -121,14 +123,11 @@ registerRoute(
   new StaleWhileRevalidate({
     cacheName: 'js-css-resources-local',
     plugins: [
-      new ExpirationPlugin({ maxAgeSeconds: 7 * 24 * 60 * 60 }),
-      {
-        // 允许缓存不透明响应
-        cacheWillUpdate: async ({response}) => {
-          if (response.status === 0 || response.ok) return response;
-          return null;
-        }
-      }
+      new ExpirationPlugin({
+        maxAgeSeconds: 7 * 24 * 60 * 60,
+        maxEntries: 100
+      }),
+      cacheSuccessfulResponses
     ]
   })
 );
@@ -143,14 +142,11 @@ registerRoute(
   new CacheFirst({
     cacheName: 'js-css-resources-artalk',
     plugins: [
-      new ExpirationPlugin({ maxAgeSeconds: 90 * 24 * 60 * 60 }),
-      {
-        // 允许缓存不透明响应
-        cacheWillUpdate: async ({response}) => {
-          if (response.status === 0 || response.ok) return response;
-          return null;
-        }
-      }
+      new ExpirationPlugin({
+        maxAgeSeconds: 90 * 24 * 60 * 60,
+        maxEntries: 50
+      }),
+      cacheSuccessfulResponses
     ]
   })
 );
@@ -166,14 +162,11 @@ registerRoute(
   new CacheFirst({
     cacheName: 'js-css-resources-external',
     plugins: [
-      new ExpirationPlugin({ maxAgeSeconds: 90 * 24 * 60 * 60 }),
-      {
-        // 允许缓存不透明响应
-        cacheWillUpdate: async ({response}) => {
-          if (response.status === 0 || response.ok) return response;
-          return null;
-        }
-      }
+      new ExpirationPlugin({
+        maxAgeSeconds: 90 * 24 * 60 * 60,
+        maxEntries: 50
+      }),
+      cacheSuccessfulResponses
     ]
   })
 );
