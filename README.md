@@ -42,11 +42,6 @@ if ('serviceWorker' in navigator) {
 
 ## API 使用
 
-### 获取缓存统计信息
-```javascript
-navigator.serviceWorker.controller.postMessage({ type: 'GET_CACHE_STATS' });
-```
-
 ### 获取请求计数
 ```javascript
 navigator.serviceWorker.controller.postMessage({ type: 'GET_REQUEST_COUNT' });

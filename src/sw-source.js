@@ -325,54 +325,13 @@ self.addEventListener('fetch', (event) => {
 
 // API: 获取缓存统计信息
 self.addEventListener('message', async (event) => {
-  if (event.data && event.data.type === 'GET_CACHE_STATS') {
-    const stats = await getCacheStats();
-    event.ports[0].postMessage(stats);
-  } else if (event.data && event.data.type === 'GET_REQUEST_COUNT') {
+  if (event.data && event.data.type === 'GET_REQUEST_COUNT') {
     event.ports[0].postMessage({ totalRequests });
   } else if (event.data && event.data.type === 'CLEAR_CACHE') {
     const result = await clearAllCaches();
     event.ports[0].postMessage(result);
   }
 });
-
-async function getCacheStats() {
-  const cacheNames = await caches.keys();
-  let totalSize = 0;
-  let totalFiles = 0;
-  const cacheDetails = [];
-
-  for (const cacheName of cacheNames) {
-    const cache = await caches.open(cacheName);
-    const keys = await cache.keys();
-    let cacheSize = 0;
-
-    for (const request of keys) {
-      const response = await cache.match(request);
-      if (response) {
-        const blob = await response.blob();
-        cacheSize += blob.size;
-      }
-    }
-
-    totalSize += cacheSize;
-    totalFiles += keys.length;
-
-    cacheDetails.push({
-      name: cacheName,
-      files: keys.length,
-      size: cacheSize,
-    });
-  }
-
-  return {
-    totalCaches: cacheNames.length,
-    totalFiles,
-    totalSize,
-    cacheDetails,
-    timestamp: new Date().toISOString()
-  };
-}
 
 async function clearAllCaches() {
   const cacheNames = await caches.keys();
