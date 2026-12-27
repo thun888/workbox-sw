@@ -16,8 +16,7 @@ const cacheSuccessfulResponses = {
 registerRoute(
   ({ url }) => 
     url.origin === 'https://static.hzchu.top' || 
-    url.origin === 'https://raw.hzchu.top' ||
-    url.origin === 'https://emoticons.hzchu.top' ||
+    url.origin === 'https://emoticons.assets.hzchu.top' ||
     url.origin === 'https://api.iconify.design',
   new CacheFirst({
     cacheName: 'cdn-resources',
